@@ -15,6 +15,7 @@ from agent_ready_completion_gate.engine import (
 
 
 def _create_sample_repo(root: Path) -> Path:
+    root.mkdir(parents=True, exist_ok=True)
     (root / "README.md").write_text("# Demo\n\nUses `alpha_fn`.\n", encoding="utf-8")
     (root / "LICENSE").write_text("Apache-2.0\n", encoding="utf-8")
     (root / "NOTICE").write_text("Notice\n", encoding="utf-8")
@@ -29,7 +30,8 @@ def _create_sample_repo(root: Path) -> Path:
     )
     (root / "src" / "demo").mkdir(parents=True)
     (root / "src" / "demo" / "core.py").write_text(
-        "import json\n\ndef alpha_fn(x: int) -> int:\n    if x > 0:\n        return x\n    return 0\n",
+        "import json\n\ndef alpha_fn(x: int) -> int:\n"
+        "    if x > 0:\n        return x\n    return 0\n",
         encoding="utf-8",
     )
     (root / "tests").mkdir()
@@ -83,3 +85,13 @@ def test_doc_drift_skill_lint_manifest_and_kpis(tmp_path: Path) -> None:
     kpis = compute_architect_kpis(repo / "src")
     assert kpis.max_branch_complexity == 2
     assert kpis.unique_imports == 1
+
+
+def test_lint_skill_detects_hardcoded_secret(tmp_path: Path) -> None:
+    skill = tmp_path / "SKILL.md"
+    skill.write_text(
+        "---\nname: bad\ndescription: secret\n---\n\ngh_token=ghp_123456789012345678901234\n",
+        encoding="utf-8",
+    )
+    findings = lint_skill_markdown(skill)
+    assert any("secret" in f.message.lower() for f in findings)

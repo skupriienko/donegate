@@ -71,7 +71,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "lint-skill":
         findings = lint_skill_markdown(args.skill_file)
-        print(json.dumps({"valid": len(findings) == 0, "findings": [f.to_dict() for f in findings]}))
+        out = {"valid": len(findings) == 0, "findings": [f.to_dict() for f in findings]}
+        print(json.dumps(out))
         return 0 if not findings else 1
 
     if args.command == "architect-kpi":

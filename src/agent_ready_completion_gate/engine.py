@@ -100,9 +100,12 @@ def detect_doc_drift(src_dir: Path, readme_path: Path) -> tuple[str, ...]:
         except (SyntaxError, UnicodeDecodeError):
             continue
         for node in tree.body:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                if not node.name.startswith("_") and node.name not in readme_text:
-                    undocumented.append(node.name)
+            if (
+                isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                and not node.name.startswith("_")
+                and node.name not in readme_text
+            ):
+                undocumented.append(node.name)
     return tuple(sorted(set(undocumented)))
 
 

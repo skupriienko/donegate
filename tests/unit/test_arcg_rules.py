@@ -89,8 +89,9 @@ def test_doc_drift_skill_lint_manifest_and_kpis(tmp_path: Path) -> None:
 
 def test_lint_skill_detects_hardcoded_secret(tmp_path: Path) -> None:
     skill = tmp_path / "SKILL.md"
+    gh_sample = "ghp_" + "123456789012345678901234"
     skill.write_text(
-        "---\nname: bad\ndescription: secret\n---\n\ngh_token=ghp_123456789012345678901234\n",
+        f"---\nname: bad\ndescription: secret\n---\n\ngh_token={gh_sample}\n",
         encoding="utf-8",
     )
     findings = lint_skill_markdown(skill)

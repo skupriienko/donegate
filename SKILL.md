@@ -1,9 +1,9 @@
 ---
-name: agent-ready-completion-gate
+name: donegate
 description: OSS Apache-2.0 Agent Readiness Scorer, Proof-of-Done Completion Gate, Auto Doc Sync, Skill Marketplace Linter, Manifest Hygiene, and AST Architect KPI Tracker.
 ---
 
-# agent-ready-completion-gate
+# donegate
 
 Score repository agent-readiness, enforce Proof-of-Done completion gates, detect AST-to-README doc drift, lint `SKILL.md` manifests, audit `pyproject.toml`/`Cargo.toml` hygiene, and compute AST coupling/complexity KPIs with zero runtime dependencies.
 
@@ -11,19 +11,19 @@ Score repository agent-readiness, enforce Proof-of-Done completion gates, detect
 
 ```bash
 # Score repository agent readiness
-agent-ready-completion-gate audit-repo . --format json
+donegate audit-repo . --format json
 
 # Verify Proof-of-Done completion claim against observed tool outputs
-agent-ready-completion-gate completion-gate claim.json
+donegate completion-gate claim.json
 
 # Lint a SKILL.md file (<4KB, frontmatter, zero leaked paths/secrets)
-agent-ready-completion-gate lint-skill SKILL.md
+donegate lint-skill SKILL.md
 
 # Compute AST Architect KPIs (complexity, function length, fan-out)
-agent-ready-completion-gate architect-kpi src/
+donegate architect-kpi src/
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-agent-ready-completion-gate-mcp
+donegate-mcp
 ```
 
 ## Consolidated Capabilities

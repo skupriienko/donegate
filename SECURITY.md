@@ -2,11 +2,11 @@
 
 ## Reporting a Vulnerability
 
-We take the security of `agent-ready-completion-gate` seriously. If you discover a security vulnerability, please **do not** open a public GitHub issue.
+We take the security of `donegate` seriously. If you discover a security vulnerability, please **do not** open a public GitHub issue.
 
 Instead, please report it privately via **GitHub Security Advisories**:
 
-- Report URL: `https://github.com/skupriienko/agent-ready-completion-gate/security/advisories/new`
+- Report URL: `https://github.com/skupriienko/donegate/security/advisories/new`
 
 Please include:
 - A clear description of the vulnerability and its potential impact.

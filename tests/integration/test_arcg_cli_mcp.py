@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from agent_ready_completion_gate.cli import main as cli_main
-from agent_ready_completion_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from donegate.cli import main as cli_main
+from donegate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 from tests.unit.test_arcg_rules import _create_sample_repo
 
 

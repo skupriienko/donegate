@@ -1,10 +1,10 @@
-"""Unit tests for agent-ready-completion-gate."""
+"""Unit tests for donegate."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from agent_ready_completion_gate.engine import (
+from donegate.engine import (
     audit_manifest_hygiene,
     audit_repo_readiness,
     compute_architect_kpis,

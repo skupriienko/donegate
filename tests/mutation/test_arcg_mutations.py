@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agent_ready_completion_gate.engine import (
+from donegate.engine import (
     audit_manifest_hygiene,
     detect_doc_drift,
     lint_skill_markdown,

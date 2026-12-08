@@ -1,4 +1,4 @@
-"""Open-source Apache-2.0 license status helper for agent-ready-completion-gate."""
+"""Open-source Apache-2.0 license status helper for donegate."""
 
 from __future__ import annotations
 

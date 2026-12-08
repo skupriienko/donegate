@@ -1,4 +1,4 @@
-"""Data models for agent-ready-completion-gate."""
+"""Data models for donegate."""
 
 from __future__ import annotations
 

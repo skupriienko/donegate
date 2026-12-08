@@ -1,72 +1,110 @@
-# agent-ready-completion-gate
+# donegate
 
-[![CI](https://github.com/skupriienko/agent-ready-completion-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/agent-ready-completion-gate/actions/workflows/ci.yml)
+[![CI](https://github.com/skupriienko/donegate/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/donegate/actions/workflows/ci.yml)
+![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-blue.svg)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
 ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)
 ![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)
 [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
 
-> Zero-dependency Agent Readiness Scorer, Proof-of-Done Completion Gate, AST-to-README Doc-Sync Detector, Skill Marketplace Linter, Manifest Hygiene Auditor, and AST Architect KPI Tracker.
+**Stop coding agents from declaring victory without proof.** `donegate` is a zero-dependency Proof-of-Done completion gate, repository readiness scorer, AST doc-sync detector, `SKILL.md` linter, manifest hygiene auditor, and AST architect KPI tracker.
 
 ## Why It Exists
 
-Autonomous coding agents frequently declare victory without running tests, let `README.md` drift from actual Python exports, or ship bloated `SKILL.md` manifests with leaked credentials. `agent-ready-completion-gate` enforces objective, deterministic quality gates before any release or handoff.
-
-## First-Principles Architecture
-
-- **`engine.py`**:
-  - `audit_repo_readiness` — Scores repository structure (`tests/`, `pyproject.toml`, `README.md`, `SKILL.md`, `AGENTS.md`).
-  - `verify_completion_gate` — Proof-of-Done gate rejecting unverified pass claims without observed test, lint, and typecheck exit codes.
-  - `detect_doc_drift` — AST-to-README symbol comparator flagging undocumented public functions/classes or stale references.
-  - `lint_skill_markdown` — Validates `SKILL.md` YAML frontmatter (`name`, `description`), `<4 KB` size ceiling, and secret/path hygiene.
-  - `audit_manifest_hygiene` — Audits `pyproject.toml` (PEP 639 license/classifier hygiene, pinned deps) and `Cargo.toml`.
-  - `compute_architect_kpis` — Tracks AST function length, nesting depth, and cyclomatic complexity budgets.
-- **`cli.py` & `mcp_server.py`**: 5 CLI subcommands (`audit-repo`, `completion-gate`, `lint-skill`, `architect-kpi`, `license`) and 5 MCP tools.
+Autonomous coding agents routinely claim a task is complete without running tests, let `README.md` drift from actual Python exports, or ship bloated `SKILL.md` manifests with leaked credentials. `donegate` replaces self-reported "done" claims with deterministic, SHA-256-receipted quality gates before any release or handoff.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/agent-ready-completion-gate.git"
+pip install "git+https://github.com/skupriienko/donegate.git"
 ```
 
-## CLI Quickstart
+## Verified Quickstart
+
+### CLI
 
 ```bash
-agent-ready-completion-gate audit-repo . --json
-agent-ready-completion-gate completion-gate --pytest-exit 0 --ruff-exit 0
-agent-ready-completion-gate lint-skill SKILL.md
-agent-ready-completion-gate architect-kpi src/
+# Score repository agent-readiness
+donegate audit-repo . --format json
+
+# Verify Proof-of-Done completion claim against observed tool exit codes
+donegate completion-gate claim.json
+
+# Lint a SKILL.md manifest (<4 KB ceiling, frontmatter, secret hygiene)
+donegate lint-skill SKILL.md
+
+# Compute AST complexity and coupling KPIs
+donegate architect-kpi src/
+
+# Inspect Apache-2.0 license status
+donegate license
 ```
 
-## Python API Quickstart
+### Python API
 
 ```python
-from agent_ready_completion_gate import (
+from pathlib import Path
+from donegate import (
     audit_repo_readiness,
     compute_architect_kpis,
     verify_completion_gate,
 )
 
-readiness = audit_repo_readiness(".")
-gate = verify_completion_gate({"pytest": 0, "ruff": 0})
-kpis = compute_architect_kpis("src/")
+readiness = audit_repo_readiness(Path("."))
+gate = verify_completion_gate(
+    {
+        "tests_passed": 15,
+        "tests_total": 15,
+        "tests_exit_code": 0,
+        "ruff_exit_code": 0,
+        "mypy_exit_code": 0,
+        "git_commit_sha": "abcdef1",
+    }
+)
+kpis = compute_architect_kpis(Path("src"))
 ```
+
+See [`examples/quickstart.py`](examples/quickstart.py) for a runnable end-to-end script.
 
 ## MCP Server Configuration
 
-Add `agent-ready-completion-gate-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
+Add `donegate-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
 
 ```json
 {
   "mcpServers": {
-    "agent-ready-completion-gate": {
-      "command": "agent-ready-completion-gate-mcp",
+    "donegate": {
+      "command": "donegate-mcp",
       "args": []
     }
   }
 }
 ```
+
+## Technical Architecture & Specialist Reference
+
+- **`engine.py`**:
+  - `audit_repo_readiness` — Evaluates `README.md`, `LICENSE`, `NOTICE`, `pyproject.toml`, `tests/test_*.py`, `SKILL.md`, manifest hygiene, KPIs, and doc sync into a `ReadinessReport`.
+  - `verify_completion_gate` — Enforces Proof-of-Done (`tests_exit_code == 0`, `tests_passed == tests_total >= 1`, `ruff_exit_code == 0`, `mypy_exit_code == 0`, `git_commit_sha`) returning `CompletionGateResult`.
+  - `detect_doc_drift` — Parses top-level public functions/classes via `ast` and flags symbols absent from `README.md`.
+  - `lint_skill_markdown` — Enforces `< 4096` byte ceiling, YAML frontmatter (`name:`, `description:`), and secret-pattern hygiene.
+  - `audit_manifest_hygiene` — Checks `pyproject.toml` PEP 639 compliance and `rust/Cargo.toml`.
+  - `compute_architect_kpis` — Computes `ArchitectKpiSummary` (file count, function count, max function lines, max branch complexity, unique imports).
+- **`models.py`**: `Severity`, `RuleFinding`, `ArchitectKpiSummary`, `CompletionGateResult`, `ReadinessReport`.
+- **`license_guard.py`**: `LicenseStatus`, `check_license_status`.
+- **`cli.py` & `mcp_server.py`**: `main`, `handle_raw_line`, `serve_stdio` exposing 5 CLI subcommands and 5 MCP tools.
+
+See [`docs/spec.md`](docs/spec.md) for full rule and schema details.
+
+## When NOT to Use
+
+- Do not use `donegate` as a replacement for running `pytest`, `ruff`, or `mypy` themselves; it verifies observed exit codes and repository artifacts rather than executing your test suite.
+- Do not use `donegate` for non-Python AST KPIs or multi-language monorepo dependency graphs outside `pyproject.toml` / `rust/Cargo.toml`.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
 
 ## License
 

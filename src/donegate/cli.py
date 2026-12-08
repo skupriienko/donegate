@@ -1,4 +1,4 @@
-"""CLI entrypoint for agent-ready-completion-gate."""
+"""CLI entrypoint for donegate."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .license_guard import check_license_status
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="agent-ready-completion-gate",
+        prog="donegate",
         description="OSS Agent Readiness Scorer, Proof-of-Done Gate, Skill Linter & KPI Tracker",
     )
     sub = parser.add_subparsers(dest="command", required=True)

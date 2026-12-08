@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agent_ready_completion_gate.engine import compute_architect_kpis, verify_completion_gate
-from agent_ready_completion_gate.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
+from donegate.engine import compute_architect_kpis, verify_completion_gate
+from donegate.mcp_server import MAX_PAYLOAD_BYTES, handle_raw_line
 
 
 def test_fuzz_syntax_error_python_file_never_crashes_kpis(tmp_path: Path) -> None:

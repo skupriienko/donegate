@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agent_ready_completion_gate.engine import audit_repo_readiness, verify_completion_gate
+from donegate.engine import audit_repo_readiness, verify_completion_gate
 from tests.unit.test_arcg_rules import _create_sample_repo
 
 

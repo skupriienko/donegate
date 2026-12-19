@@ -15,7 +15,9 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
 
     readiness = audit_repo_readiness(repo_root)
-    print(f"ready={readiness.ready} score={readiness.score} receipt={readiness.receipt_sha256[:12]}")
+    print(
+        f"ready={readiness.ready} score={readiness.score} receipt={readiness.receipt_sha256[:12]}"
+    )  # noqa: E501
 
     gate = verify_completion_gate(
         {

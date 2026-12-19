@@ -1,17 +1,17 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "donegate"
-version = "0.1.1"
+version = "0.1.2"
 description = "Stop coding agents from declaring victory without proof — zero-dependency Proof-of-Done completion gate, AST doc-sync detector, SKILL.md linter, and architect KPI tracker."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = []
 authors = [
-    { name = "TOKQOR Systems" }
+    { name = "Serhii Kupriienko" }
 ]
 keywords = ["agent-ready", "completion-gate", "proof-of-done", "ast", "skill-linter", "mcp"]
 classifiers = [
@@ -52,3 +52,6 @@ Homepage = "https://skupriienko.github.io/"
 Repository = "https://github.com/skupriienko/donegate"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
 Issues = "https://github.com/skupriienko/donegate/issues"
+
+[tool.setuptools.package-data]
+donegate = ["py.typed"]
